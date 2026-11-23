@@ -170,7 +170,7 @@
                             <p class="mb-0 text-dark" style="font-size: 1.02rem; line-height: 1.65;">
                                 หากพบข้อมูลที่ผิดพลาด เช่น ชื่อ-นามสกุล (ไทยและอังกฤษ) ตำแหน่ง หรือหน่วยงานที่สังกัด
                                 โปรดติดต่อ <span class="badge badge-danger px-2 py-1 ml-1"
-                                    style="font-size: 0.95rem;"><i class="fa fa-phone mr-1"></i> ศบค.สลก.</span>
+                                    style="font-size: 0.95rem;"><i class="fa fa-phone mr-1"></i> บค.สลก.</span>
                                 เท่านั้น
                             </p>
                         </div>
@@ -193,7 +193,7 @@
                                 หากพบข้อมูลที่ผิดพลาด เช่น ลาออก/หมดสัญญาแล้ว
                                 โปรดติดต่อ <span class="badge badge-primary px-2 py-1 ml-1"
                                     style="font-size: 0.95rem; background-color: #002aff;"><i
-                                        class="fa fa-phone mr-1"></i> ศบพ.สลก.</span> เท่านั้น
+                                        class="fa fa-phone mr-1"></i> พด.สลก.</span> เท่านั้น
                             </p>
                         </div>
                     </div>
