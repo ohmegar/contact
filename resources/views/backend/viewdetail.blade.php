@@ -200,6 +200,39 @@
                             {{-- แถบข้อมูลสรุปบุคลากรด้านบน --}}
                             <div class="emp-summary-banner d-flex align-items-center flex-wrap" style="gap: 16px;">
                                 @php
+                                    $rawImage = trim((string) ($data->image ?? ''));
+                                    $hasValidImage =
+                                        $rawImage !== '' &&
+                                        strtolower($rawImage) !== 'null' &&
+                                        $rawImage !== 'nophoto.png';
+                                    $defaultAvatar = asset('style-index/images/nophoto.png');
+                                    $avatarUrl = $hasValidImage
+                                        ? Storage::disk('nfs')->url('images/profile/' . basename($rawImage))
+                                        : $defaultAvatar;
+                                @endphp
+                                <img src="{{ $avatarUrl }}"
+                                    @if ($hasValidImage) onerror="this.onerror=null;this.src='{{ $defaultAvatar }}';" @endif
+                                    class="emp-summary-avatar" alt="{{ $data->emp_name }}">
+                                <div>
+                                    <div class="d-flex align-items-center flex-wrap" style="gap: 8px;">
+                                        <h5 class="font-weight-bold text-dark mb-0">
+                                            {{ $data->pfix_name }}{{ $data->emp_name }}
+                                        </h5>
+                                        <span class="badge badge-success px-2 py-1" style="background-color: #059669;">
+                                            Emp. ID: {{ $data->emp_id }}
+                                        </span>
+                                    </div>
+                                    <div class="text-muted small mt-1">
+                                        {{ $data->position_view }} • {{ $data->division }}
+                                        @if (!empty($data->sub_division))
+                                            ({{ $data->sub_division }})
+                                        @endif
+                                    </div>
+                                </div>
+                            </div>
+
+                            {{-- <div class="emp-summary-banner d-flex align-items-center flex-wrap" style="gap: 16px;">
+                                @php
                                     $defaultAvatar = asset('style-index/images/nophoto.png');
                                     $avatarUrl = !empty($data->image)
                                         ? 'http://hr-expertise.dss.local/storage/images/profile/' .
@@ -224,7 +257,7 @@
                                         @endif
                                     </div>
                                 </div>
-                            </div>
+                            </div> --}}
 
                             {{-- ส่วนที่ 1: บค.สล. --}}
                             <div class="form-section-box section-readonly-box">

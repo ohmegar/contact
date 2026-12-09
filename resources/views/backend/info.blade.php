@@ -570,6 +570,32 @@
                                         {{-- ฝั่งขวา: รูปถ่ายโปรไฟล์ --}}
                                         <div class="id-card-right-photo">
                                             <div class="id-card-photo-frame">
+                                                @php
+                                                    $rawImage = trim((string) ($data->image ?? ''));
+                                                    $hasValidImage =
+                                                        $rawImage !== '' &&
+                                                        strtolower($rawImage) !== 'null' &&
+                                                        $rawImage !== 'nophoto.png';
+                                                    $defaultAvatar = asset('style-index/images/nophoto.png');
+                                                    $profileUrl = $hasValidImage
+                                                        ? Storage::disk('nfs')->url(
+                                                            'images/profile/' . basename($rawImage),
+                                                        )
+                                                        : $defaultAvatar;
+                                                @endphp
+
+                                                <img src="{{ $profileUrl }}"
+                                                    @if ($hasValidImage) onerror="this.onerror=null;this.src='{{ $defaultAvatar }}';" @endif
+                                                    class="img-dss" alt="User Image">
+                                            </div>
+                                            @if (!empty($data->emp_type_name))
+                                                <span class="id-card-type-pill">{{ $data->emp_type_name }}</span>
+                                            @endif
+                                        </div>
+
+                                        {{-- ฝั่งขวา: รูปถ่ายโปรไฟล์ --}}
+                                        {{-- <div class="id-card-right-photo">
+                                            <div class="id-card-photo-frame">
                                                 @if (!empty($data->image))
                                                     <img src="{{ 'http://hr-expertise.dss.local/storage/images/profile/' . $data->image }}"
                                                         onerror="this.onerror=null;this.src='{{ asset('style-index/images/nophoto.png') }}';"
@@ -582,7 +608,7 @@
                                             @if (!empty($data->emp_type_name))
                                                 <span class="id-card-type-pill">{{ $data->emp_type_name }}</span>
                                             @endif
-                                        </div>
+                                        </div> --}}
                                     </div>
 
                                     {{-- แถบข้อมูลการติดต่อครบถ้วนบนบัตรดิจิทัล --}}

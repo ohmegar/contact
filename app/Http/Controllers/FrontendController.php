@@ -37,25 +37,77 @@ class FrontendController extends Controller
 
     public function getDataSn(Request $request)
     {
-        $data = P_EMP_ALL::select('emp_id', 'pfix_name', 'emp_name', 'pfix_name_e', 'english_name', 'image', 'division', 'sub_division', 'position_view', 'emp_type_name', 'dss_phone', 'dss_fax', 'dss_mail', 'dss_location', 'show_order', 'ceo_flg');
-        // ->orderBy('show_order');
-        // dd($data);
-        // dd($request->searchName);
+        $data = P_EMP_ALL::with('ceoFlg') // เพิ่ม eager loading ป้องกัน N+1 query เวลาเรียก $data->ceoFlg
+            ->select(
+                'emp_id',
+                'pfix_name',
+                'emp_name',
+                'pfix_name_e',
+                'english_name',
+                'image',
+                'division',
+                'sub_division',
+                'position_view',
+                'emp_type_name',
+                'dss_phone',
+                'dss_fax',
+                'dss_mail',
+                'dss_location',
+                'show_order',
+                'ceo_flg'
+            );
 
         return datatables::eloquent($data)
-
             ->filter(function ($query) use ($request) {
-                if ($request->has('emp_name')) {
+                if ($request->filled('emp_name')) {
                     $query->where('emp_name', 'like', "%{$request->emp_name}%");
                 }
             })
-
-            ->addColumn('ceo_position', function ($data) {
-                return $data->ceoFlg->rv_meaning;
+            ->order(function ($query) {
+                $query->orderByRaw("
+                    CASE
+                        WHEN position_view = 'นักบริหาร' THEN 1
+                        WHEN position_view = 'นักบริหารต้น' THEN 2
+                        ELSE 3
+                    END ASC
+                ")
+                    ->orderBy('division', 'DESC')
+                    ->orderBy('sub_division', 'DESC')
+                    ->orderBy('ceo_flg', 'DESC')
+                    ->orderBy('show_order', 'ASC')
+                    ->orderBy('emp_type_name', 'ASC');
             })
-
+            ->addColumn('ceo_position', function ($data) {
+                // ใช้ null-safe operator (?->) ป้องกัน Error หากรายการใดไม่มีความสัมพันธ์ใน ceoFlg
+                return $data->ceoFlg?->rv_meaning ?? 'อื่นๆ';
+            })
             ->make(true);
     }
+
+
+    // public function getDataSn(Request $request)
+    // {
+    //     $data = P_EMP_ALL::select('emp_id', 'pfix_name', 'emp_name', 'pfix_name_e', 'english_name', 'image', 'division', 'sub_division', 'position_view', 'emp_type_name', 'dss_phone', 'dss_fax', 'dss_mail', 'dss_location', 'show_order', 'ceo_flg');
+    //     // ->orderBy('show_order');
+    //     // dd($data);
+    //     // dd($request->searchName);
+
+    //     return datatables::eloquent($data)
+
+    //         ->filter(function ($query) use ($request) {
+    //             if ($request->has('emp_name')) {
+    //                 $query->where('emp_name', 'like', "%{$request->emp_name}%");
+    //             }
+    //         })
+
+    //         ->addColumn('ceo_position', function ($data) {
+    //             return $data->ceoFlg->rv_meaning;
+    //         })
+
+    //         ->make(true);
+    // }
+
+
 
 
     public function sn()
@@ -63,38 +115,78 @@ class FrontendController extends Controller
         return view('frontend.sn');
     }
 
-    // public function sn()
-    // {
-    //     $sn = P_EMP_ALL::all();
-    //     // dd($sn);
-
-    //     return view('frontend.sn', [
-    //         'sn' => $sn,
-    //     ]);
-    // }
-
 
     public function getDataSt(Request $request)
     {
-        $data = P_EMP_ALL::select('emp_id', 'pfix_name', 'emp_name', 'pfix_name_e', 'english_name', 'image', 'division', 'sub_division', 'position_view', 'emp_type_name', 'dss_phone', 'dss_fax', 'dss_mail', 'dss_location', 'show_order', 'ceo_flg');
-        // ->orderBy('show_order');
-        // dd($data);
-        // dd($request->searchName);
+        $data = P_EMP_ALL::with('ceoFlg')
+            ->select(
+                'emp_id',
+                'pfix_name',
+                'emp_name',
+                'pfix_name_e',
+                'english_name',
+                'image',
+                'division',
+                'sub_division',
+                'position_view',
+                'emp_type_name',
+                'dss_phone',
+                'dss_fax',
+                'dss_mail',
+                'dss_location',
+                'show_order',
+                'ceo_flg'
+            );
 
         return datatables::eloquent($data)
-
             ->filter(function ($query) use ($request) {
-                if ($request->has('dss_phone')) {
+                if ($request->filled('dss_phone')) {
                     $query->where('dss_phone', 'like', "%{$request->dss_phone}%");
                 }
             })
-
-            ->addColumn('ceo_position', function ($data) {
-                return $data->ceoFlg->rv_meaning;
+            ->order(function ($query) {
+                $query->orderByRaw("
+                    CASE
+                        WHEN position_view = 'นักบริหาร' THEN 1
+                        WHEN position_view = 'นักบริหารต้น' THEN 2
+                        ELSE 3
+                    END ASC
+                ")
+                    ->orderBy('division', 'DESC')
+                    ->orderBy('sub_division', 'DESC')
+                    ->orderBy('ceo_flg', 'DESC')
+                    ->orderBy('show_order', 'ASC')
+                    ->orderBy('emp_type_name', 'ASC');
             })
-
+            ->addColumn('ceo_position', function ($data) {
+                return $data->ceoFlg?->rv_meaning ?? 'อื่นๆ';
+            })
             ->make(true);
     }
+
+
+
+    // public function getDataSt(Request $request)
+    // {
+    //     $data = P_EMP_ALL::select('emp_id', 'pfix_name', 'emp_name', 'pfix_name_e', 'english_name', 'image', 'division', 'sub_division', 'position_view', 'emp_type_name', 'dss_phone', 'dss_fax', 'dss_mail', 'dss_location', 'show_order', 'ceo_flg');
+    //     // ->orderBy('show_order');
+    //     // dd($data);
+    //     // dd($request->searchName);
+
+    //     return datatables::eloquent($data)
+
+    //         ->filter(function ($query) use ($request) {
+    //             if ($request->has('dss_phone')) {
+    //                 $query->where('dss_phone', 'like', "%{$request->dss_phone}%");
+    //             }
+    //         })
+
+    //         ->addColumn('ceo_position', function ($data) {
+    //             return $data->ceoFlg->rv_meaning;
+    //         })
+
+    //         ->make(true);
+    // }
 
 
     public function st()
@@ -103,28 +195,80 @@ class FrontendController extends Controller
     }
 
 
-
     public function getDataSo(Request $request)
     {
-        $data = P_EMP_ALL::select('emp_id', 'pfix_name', 'emp_name', 'pfix_name_e', 'english_name', 'image', 'division', 'sub_division', 'position_view', 'emp_type_name', 'dss_phone', 'dss_fax', 'dss_mail', 'dss_location', 'show_order', 'ceo_flg');
-        // ->orderBy('ceo_position', 'asc');
-        // dd($data);
-        // ddd($request->division);
+        $data = P_EMP_ALL::with('ceoFlg')
+            ->select(
+                'emp_id',
+                'pfix_name',
+                'emp_name',
+                'pfix_name_e',
+                'english_name',
+                'image',
+                'division',
+                'sub_division',
+                'position_view',
+                'emp_type_name',
+                'dss_phone',
+                'dss_fax',
+                'dss_mail',
+                'dss_location',
+                'show_order',
+                'ceo_flg'
+            );
 
         return datatables::eloquent($data)
-
             ->filter(function ($query) use ($request) {
-                if ($request->has('division')) {
-                    $query->where('division', 'like', "$request->division");
+                // หากยังไม่มีค่า division ส่งเข้ามา ไม่ต้องดึงข้อมูลไปแสดง
+                if (!$request->filled('division')) {
+                    $query->whereRaw('1 = 0');
+                    return;
                 }
-            })
 
+                $query->where('division', 'like', $request->division);
+            })
+            ->order(function ($query) {
+                $query->orderByRaw("
+                    CASE
+                        WHEN position_view = 'นักบริหาร' THEN 1
+                        WHEN position_view = 'นักบริหารต้น' THEN 2
+                        ELSE 3
+                    END ASC
+                ")
+                    ->orderBy('division', 'DESC')
+                    ->orderBy('sub_division', 'DESC')
+                    ->orderBy('ceo_flg', 'DESC')
+                    ->orderBy('show_order', 'ASC')
+                    ->orderBy('emp_type_name', 'ASC');
+            })
             ->addColumn('ceo_position', function ($data) {
-                return $data->ceoFlg->rv_meaning;
+                return $data->ceoFlg?->rv_meaning ?? 'อื่นๆ';
             })
-
             ->make(true);
     }
+
+
+    // public function getDataSo(Request $request)
+    // {
+    //     $data = P_EMP_ALL::select('emp_id', 'pfix_name', 'emp_name', 'pfix_name_e', 'english_name', 'image', 'division', 'sub_division', 'position_view', 'emp_type_name', 'dss_phone', 'dss_fax', 'dss_mail', 'dss_location', 'show_order', 'ceo_flg');
+    //     // ->orderBy('ceo_position', 'asc');
+    //     // dd($data);
+    //     // ddd($request->division);
+
+    //     return datatables::eloquent($data)
+
+    //         ->filter(function ($query) use ($request) {
+    //             if ($request->has('division')) {
+    //                 $query->where('division', 'like', "$request->division");
+    //             }
+    //         })
+
+    //         ->addColumn('ceo_position', function ($data) {
+    //             return $data->ceoFlg->rv_meaning;
+    //         })
+
+    //         ->make(true);
+    // }
 
 
 

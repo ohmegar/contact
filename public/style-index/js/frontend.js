@@ -170,19 +170,41 @@ $(document).ready(function () {
             {
                 targets: 4,
                 render: function (data, type, row) {
-                    if (row.image == null) {
-                        var data =
-                            '<center><img src="style-index/images/nophoto.png" class="img-dss"></img></center>';
-                    } else {
-                        // รอเปลี่ยน path
-                        var data =
-                            '<center><img src="http://hr-expertise.dss.local/storage/images/profile/' +
-                            row.image +
-                            '" class="img-dss"></img></center>';
+                    var defaultImg = (window.APP_CONFIG && window.APP_CONFIG.defaultAvatarUrl) ?
+                        window.APP_CONFIG.defaultAvatarUrl :
+                        '/contact/style-index/images/nophoto.png';
+
+                    var profileBaseUrl = (window.APP_CONFIG && window.APP_CONFIG.nfsProfileBaseUrl) ?
+                        window.APP_CONFIG.nfsProfileBaseUrl :
+                        '/contact/uploads/images/profile/';
+
+                    if (!row.image || String(row.image).trim() === '' || String(row.image).trim() === 'null' || row.image === 'nophoto.png') {
+                        return '<div class="text-center"><img src="' + defaultImg + '" class="img-dss" alt="ไม่มีรูปภาพ"></div>';
                     }
-                    return data;
+
+                    // ตัดเอาเฉพาะชื่อไฟล์ เผื่อในฐานข้อมูลมี URL เก่าหรือ path ติดมาด้วย
+                    var fileName = String(row.image).trim().split('/').pop();
+                    var imgUrl = profileBaseUrl + fileName;
+
+                    return '<div class="text-center"><img src="' + imgUrl + '" onerror="this.onerror=null;this.src=\'' + defaultImg + '\';" class="img-dss" alt="รูปบุคลากร"></div>';
                 },
             },
+            // {
+            //     targets: 4,
+            //     render: function (data, type, row) {
+            //         if (row.image == null) {
+            //             var data =
+            //                 '<center><img src="style-index/images/nophoto.png" class="img-dss"></img></center>';
+            //         } else {
+            //             // รอเปลี่ยน path
+            //             var data =
+            //                 '<center><img src="http://hr-expertise.dss.local/storage/images/profile/' +
+            //                 row.image +
+            //                 '" class="img-dss"></img></center>';
+            //         }
+            //         return data;
+            //     },
+            // },
             {
                 targets: 5,
                 render: function (data, type, row) {
@@ -429,18 +451,40 @@ $(document).ready(function () {
             {
                 targets: 4,
                 render: function (data, type, row) {
-                    if (row.image == null) {
-                        var data =
-                            '<center><img src="style-index/images/nophoto.png" class="img-dss"></img></center>';
-                    } else {
-                        var data =
-                            '<center><img src="http://hr-expertise.dss.local/storage/images/profile/' +
-                            row.image +
-                            '" class="img-dss"></img></center>';
+                    var defaultImg = (window.APP_CONFIG && window.APP_CONFIG.defaultAvatarUrl)
+                        ? window.APP_CONFIG.defaultAvatarUrl
+                        : '/contact/style-index/images/nophoto.png';
+
+                    var profileBaseUrl = (window.APP_CONFIG && window.APP_CONFIG.nfsProfileBaseUrl)
+                        ? window.APP_CONFIG.nfsProfileBaseUrl
+                        : '/contact/uploads/images/profile/';
+
+                    if (!row.image || String(row.image).trim() === '' || String(row.image).trim() === 'null' || row.image === 'nophoto.png') {
+                        return '<div class="text-center"><img src="' + defaultImg + '" class="img-dss" alt="ไม่มีรูปภาพ"></div>';
                     }
-                    return data;
+
+                    // ตัดเอาเฉพาะชื่อไฟล์ เผื่อในฐานข้อมูลมี URL เก่าหรือ path ติดมาด้วย
+                    var fileName = String(row.image).trim().split('/').pop();
+                    var imgUrl = profileBaseUrl + fileName;
+
+                    return '<div class="text-center"><img src="' + imgUrl + '" onerror="this.onerror=null;this.src=\'' + defaultImg + '\';" class="img-dss" alt="รูปบุคลากร"></div>';
                 },
             },
+            // {
+            //     targets: 4,
+            //     render: function (data, type, row) {
+            //         if (row.image == null) {
+            //             var data =
+            //                 '<center><img src="style-index/images/nophoto.png" class="img-dss"></img></center>';
+            //         } else {
+            //             var data =
+            //                 '<center><img src="http://hr-expertise.dss.local/storage/images/profile/' +
+            //                 row.image +
+            //                 '" class="img-dss"></img></center>';
+            //         }
+            //         return data;
+            //     },
+            // },
             {
                 targets: 5,
                 render: function (data, type, row) {
@@ -722,18 +766,40 @@ $(document).ready(function () {
             {
                 targets: 4,
                 render: function (data, type, row) {
-                    if (row.image == null) {
-                        var data =
-                            '<center><img src="style-index/images/nophoto.png" class="img-dss"></img></center>';
-                    } else {
-                        var data =
-                            '<center><img src="http://hr-expertise.dss.local/storage/images/profile/' +
-                            row.image +
-                            '" class="img-dss"></img></center>';
+                    var defaultImg = (window.APP_CONFIG && window.APP_CONFIG.defaultAvatarUrl)
+                        ? window.APP_CONFIG.defaultAvatarUrl
+                        : '/contact/style-index/images/nophoto.png';
+
+                    var profileBaseUrl = (window.APP_CONFIG && window.APP_CONFIG.nfsProfileBaseUrl)
+                        ? window.APP_CONFIG.nfsProfileBaseUrl
+                        : '/contact/uploads/images/profile/';
+
+                    if (!row.image || String(row.image).trim() === '' || String(row.image).trim() === 'null' || row.image === 'nophoto.png') {
+                        return '<div class="text-center"><img src="' + defaultImg + '" class="img-dss" alt="ไม่มีรูปภาพ"></div>';
                     }
-                    return data;
+
+                    // ตัดเอาเฉพาะชื่อไฟล์ เผื่อในฐานข้อมูลมี URL เก่าหรือ path ติดมาด้วย
+                    var fileName = String(row.image).trim().split('/').pop();
+                    var imgUrl = profileBaseUrl + fileName;
+
+                    return '<div class="text-center"><img src="' + imgUrl + '" onerror="this.onerror=null;this.src=\'' + defaultImg + '\';" class="img-dss" alt="รูปบุคลากร"></div>';
                 },
             },
+            // {
+            //     targets: 4,
+            //     render: function (data, type, row) {
+            //         if (row.image == null) {
+            //             var data =
+            //                 '<center><img src="style-index/images/nophoto.png" class="img-dss"></img></center>';
+            //         } else {
+            //             var data =
+            //                 '<center><img src="http://hr-expertise.dss.local/storage/images/profile/' +
+            //                 row.image +
+            //                 '" class="img-dss"></img></center>';
+            //         }
+            //         return data;
+            //     },
+            // },
             {
                 targets: 5,
                 render: function (data, type, row) {

@@ -19,6 +19,7 @@ dev-down:
 dev-init:
 	docker compose exec contact-app-dev composer install --prefer-dist --no-interaction
 	docker compose exec contact-app-dev php artisan key:generate
+	docker compose exec contact-app-dev php artisan storage:link
 
 dev-clean:
 	docker compose exec contact-app-dev php artisan optimize:clear
@@ -60,6 +61,7 @@ prod-down:
 prod-deploy: init-network
 	docker compose -f docker-compose.prod.yml up -d --build
 	docker compose -f docker-compose.prod.yml exec -T app php artisan optimize
+	docker compose -f docker-compose.prod.yml exec php artisan storage:link
 
 prod-logs:
 	docker compose -f docker-compose.prod.yml logs -f app nginx

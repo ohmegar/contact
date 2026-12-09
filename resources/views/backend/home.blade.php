@@ -259,7 +259,7 @@
                 </div>
             </div>
         </div> --}}
-
+        {{--
         <!-- 3. แถบแจ้งเตือนการอัปเดตรูปภาพโปรไฟล์ -->
         <div class="info-guide-strip d-flex align-items-center justify-content-between flex-wrap" style="gap: 12px;">
             <div class="d-flex align-items-center">
@@ -274,7 +274,7 @@
                 class="btn btn-sm btn-success rounded-pill px-3" style="background-color: #059669; border-color: #059669;">
                 <i class="fas fa-external-link-alt mr-1"></i> ไปที่ e-Office DSS
             </a>
-        </div>
+        </div> --}}
 
     </div><!-- /.container-fluid -->
 @endsection

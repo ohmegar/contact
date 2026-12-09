@@ -743,6 +743,14 @@
 
 <div class="container py-2">
 
+
+    {{-- @if (Storage::disk('nfs')->exists('images/profile/12744-0df472a2.png'))
+        <img src="{{ Storage::disk('nfs')->url('images/profile/12744-41a5ebb2.png') }}" alt="รูปพนักงาน">
+    @else
+        <img src="{{ asset('images/no-avatar.png') }}" alt="ไม่มีรูปภาพ">
+    @endif --}}
+
+
     <!-- ================= หมวดการค้นหาข้อมูล (01, 02, 03 ภาพจริงคุณภาพสูง) ================= -->
     <div class="row mb-0">
 
@@ -1280,10 +1288,13 @@
             return 'status-other';
         }
 
-        // ฟังก์ชันแปลงค่า image จาก API ให้ชี้ไปที่ http://hr-expertise.dss.local/storage/images/profile/
+
+        // ฟังก์ชันแปลงค่า image จาก API ให้ชี้ไปที่ NFS Storage ของระบบ
         function resolveEmployeeImage(rawImg) {
             var defaultImg = "{{ asset('style-index/images/nophoto.png') }}";
-            var profileBaseUrl = "http://hr-expertise.dss.local/storage/images/profile/";
+            // ใช้ Storage::disk('nfs')->url() เพื่อให้ตรงกับ config/filesystems.php
+            var profileBaseUrl = "{{ rtrim(Storage::disk('nfs')->url('images/profile'), '/') }}/";
+
             if (!rawImg) return defaultImg;
 
             var val = String(rawImg).trim();
@@ -1293,16 +1304,42 @@
                 var match = val.match(/src=["']([^"']+)["']/i);
                 if (match && match[1]) {
                     var extracted = match[1];
-                    if (extracted.indexOf('http://') === 0 || extracted.indexOf('https://') === 0)
-                        return extracted;
+                    // ดึงเฉพาะชื่อไฟล์มาต่อกับ profileBaseUrl ใหม่ (ป้องกัน URL เก่าจาก API ติดมา)
                     return profileBaseUrl + extracted.split('/').pop();
                 }
                 return defaultImg;
             }
 
-            if (val.indexOf('http://') === 0 || val.indexOf('https://') === 0) return val;
+            // ดึงเฉพาะชื่อไฟล์มาต่อกับ profileBaseUrl ใหม่ แม้ค่าจาก API จะส่งมาเป็น URL เต็มของเครื่องเก่า
             return profileBaseUrl + val.split('/').pop();
         }
+
+
+        // // ฟังก์ชันแปลงค่า image จาก API ให้ชี้ไปที่ http://hr-expertise.dss.local/storage/images/profile/
+        // function resolveEmployeeImage(rawImg) {
+        //     var defaultImg = "{{ asset('style-index/images/nophoto.png') }}";
+        //     var profileBaseUrl = "http://hr-expertise.dss.local/storage/images/profile/";
+        //     if (!rawImg) return defaultImg;
+
+        //     var val = String(rawImg).trim();
+        //     if (val === '' || val === 'null' || val === 'nophoto.png') return defaultImg;
+
+        //     if (val.indexOf('<img') !== -1) {
+        //         var match = val.match(/src=["']([^"']+)["']/i);
+        //         if (match && match[1]) {
+        //             var extracted = match[1];
+        //             if (extracted.indexOf('http://') === 0 || extracted.indexOf('https://') === 0)
+        //                 return extracted;
+        //             return profileBaseUrl + extracted.split('/').pop();
+        //         }
+        //         return defaultImg;
+        //     }
+
+        //     if (val.indexOf('http://') === 0 || val.indexOf('https://') === 0) return val;
+        //     return profileBaseUrl + val.split('/').pop();
+        // }
+
+
 
         // ฟังก์ชันจัดรูปแบบชื่อองค์กร: org_name (org_abbr) และ org_name_eng (org_abbr_eng)
         function formatOrgDisplay(rawName) {
@@ -1737,6 +1774,7 @@
     document.addEventListener('DOMContentLoaded', function() {
         var FAV_STORAGE_KEY = 'dss_favorite_contacts_v1';
         var defaultImg = "{{ asset('style-index/images/nophoto.png') }}";
+        var nfsProfileBaseUrl = "{{ rtrim(Storage::disk('nfs')->url('images/profile'), '/') }}/";
 
         function getFavorites() {
             try {
@@ -1827,7 +1865,12 @@
             var html = '';
             list.forEach(function(item) {
                 var names = parseCleanNames(item);
-                var imgSrc = item.image || defaultImg;
+
+                var rawFavImg = (item.image || '').trim();
+                var imgSrc = defaultImg;
+                if (rawFavImg && rawFavImg !== 'null' && rawFavImg.indexOf('nophoto.png') === -1) {
+                    imgSrc = nfsProfileBaseUrl + rawFavImg.split('/').pop();
+                }
                 var phone = (item.phone || '-').trim();
                 var email = (item.email || '-').trim();
                 var location = (item.location || '-').trim();

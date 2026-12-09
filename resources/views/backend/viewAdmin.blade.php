@@ -261,7 +261,15 @@
 
 {{-- @include('backend.modals.modal-edit') --}}
 
+
 @section('scripts')
+    <script>
+        window.APP_CONFIG = {
+            defaultAvatarUrl: "{{ asset('style-index/images/nophoto.png') }}",
+            nfsProfileBaseUrl: "{{ rtrim(Storage::disk('nfs')->url('images/profile'), '/') }}/"
+        };
+    </script>
+
     <script src="{{ asset('js/backend-dss.js') }}"></script>
 
     <!-- สคริปต์ไฮไลต์แถวจัดกลุ่ม กอง/สำนัก (สีเขียวมิ้นต์) และ กลุ่มงาน (สีเหลืองนวล) -->

@@ -213,6 +213,14 @@
 
 </div>
 
+
+<script>
+    window.APP_CONFIG = {
+        defaultAvatarUrl: "{{ asset('style-index/images/nophoto.png') }}",
+        nfsProfileBaseUrl: "{{ rtrim(Storage::disk('nfs')->url('images/profile'), '/') }}/"
+    };
+</script>
+
 <!-- JavaScript เดิมของระบบ + ตัวตรวจจับแถวจัดกลุ่มแบบ Real-time -->
 <script src="{{ asset('style-index/js/frontend.js') }}"></script>
 <script>
@@ -365,7 +373,7 @@
                         -1) {
                         // ถ้าเป็นแถวระดับกอง/สำนัก (มักเป็น level 0 หรือมีไอคอนอาคาร/หมุดหลัก)
                         if (prev.classList.contains('dtrg-level-0') || prevCells[0].innerHTML.indexOf(
-                            'fa-building') !== -1 || prevCells[0].innerHTML.indexOf('fa-map-marker') !== -1) {
+                                'fa-building') !== -1 || prevCells[0].innerHTML.indexOf('fa-map-marker') !== -1) {
                             division = txt.replace(/\(\s*\d+\s*คน\s*\)/g, '').trim();
                             break;
                         }

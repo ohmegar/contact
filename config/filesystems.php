@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'default' => env('FILESYSTEM_DRIVER', 'local'),
+    'default' => env('FILESYSTEM_DRIVER', 'nfs'),
 
     /*
     |--------------------------------------------------------------------------
@@ -38,9 +38,44 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => env('APP_URL').'/storage',
+            'url' => env('APP_URL') . '/storage',
             'visibility' => 'public',
         ],
+
+
+
+        // 'nfs_storage' => [
+        //     'driver' => 'local',
+        //     'root' => storage_path('app/nfs_files'),
+        //     'visibility' => 'private',
+        //     'throw' => false,
+        // ],
+
+
+        // 'nfs' => [
+        //     'driver' => 'local',
+        //     'root' => storage_path('app/nfs/uploads'),
+        //     'url' => env('APP_URL') . '/uploads',
+        //     'visibility' => 'public',
+        //     'throw' => false,
+        // ],
+
+        'nfs' => [
+            'driver' => 'local',
+            'root' => storage_path('app/uploads'),
+            'url' => env('APP_URL') . '/uploads',
+            'visibility' => 'public',
+            'throw' => false,
+        ],
+
+        'nfs_storage' => [
+            'driver' => 'local',
+            'root' => storage_path('app/nfs_files'),
+            'visibility' => 'private',
+            'throw' => false,
+        ],
+
+
 
         's3' => [
             'driver' => 's3',
@@ -68,6 +103,7 @@ return [
 
     'links' => [
         public_path('storage') => storage_path('app/public'),
+        public_path('uploads') => storage_path('app/uploads'),
     ],
 
 ];

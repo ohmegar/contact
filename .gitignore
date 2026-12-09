@@ -3,6 +3,9 @@
 /public/storage
 /storage/*.key
 /vendor
+/public/uploads
+/storage/app/uploads/*
+!/storage/app/uploads/.gitkeep
 .env
 .env.backup
 .phpunit.result.cache
