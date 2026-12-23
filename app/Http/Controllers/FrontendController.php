@@ -274,14 +274,20 @@ class FrontendController extends Controller
     public function so()
     {
         $max = Glb_Organization::max('org_code');
-        $prefix = substr($max, 0, 2); // จะได้ "70"
+        $prefix = substr(trim($max), 0, 2); // เพิ่ม trim() กันช่องว่างหน้า-หลัง
+
+        // ลองเปิดบรรทัดล่างนี้เพื่อเช็กดูว่า $prefix ได้ "70" จริงไหม
+        // dd($max, $prefix);
 
         $glborganization = Glb_Organization::where(function ($query) use ($prefix) {
-            $query->where('org_code', 'like', $prefix . '001___00')   // ส่วนกลางและกลุ่มขึ้นตรง (7000100000, 7000100100, ...)
-                ->orWhere('org_code', 'like', $prefix . '___00000'); // หน่วยงานแม่อื่นๆ (7000200000, 7000300000, ...)
+            $query->where('org_code', 'like', $prefix . '001%')        // เปลี่ยนจาก ___00 เป็น % เพื่อตัดปัญหาเรื่องจำนวนหลัก/ช่องว่างท้ายรหัส
+                ->orWhere('org_code', 'like', $prefix . '___00000%');
         })
             ->orderBy('org_code')
             ->get();
+
+        // ลองเปิดบรรทัดล่างนี้เพื่อดูผลลัพธ์ที่ได้จาก Database จริงๆ ว่าติดที่ Controller หรือติดที่ไฟล์ Blade
+        // dd($glborganization->pluck('org_name', 'org_code'));
 
         return view('frontend.so', [
             'glborganization' => $glborganization,
