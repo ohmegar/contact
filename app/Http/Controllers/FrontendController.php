@@ -271,13 +271,15 @@ class FrontendController extends Controller
     // }
 
 
-
     public function so()
     {
         $max = Glb_Organization::max('org_code');
-        $max_org_code = substr($max, 0, 2) . '_____000';
+        $prefix = substr($max, 0, 2); // จะได้ "70"
 
-        $glborganization = Glb_Organization::where('org_code', 'like', $max_org_code)
+        $glborganization = Glb_Organization::where(function ($query) use ($prefix) {
+            $query->where('org_code', 'like', $prefix . '001___00')   // ส่วนกลางและกลุ่มขึ้นตรง (7000100000, 7000100100, ...)
+                ->orWhere('org_code', 'like', $prefix . '___00000'); // หน่วยงานแม่อื่นๆ (7000200000, 7000300000, ...)
+        })
             ->orderBy('org_code')
             ->get();
 
@@ -285,4 +287,19 @@ class FrontendController extends Controller
             'glborganization' => $glborganization,
         ]);
     }
+
+
+    // public function so()
+    // {
+    //     $max = Glb_Organization::max('org_code');
+    //     $max_org_code = substr($max, 0, 2) . '_____000';
+
+    //     $glborganization = Glb_Organization::where('org_code', 'like', $max_org_code)
+    //         ->orderBy('org_code')
+    //         ->get();
+
+    //     return view('frontend.so', [
+    //         'glborganization' => $glborganization,
+    //     ]);
+    // }
 }

@@ -60,8 +60,9 @@ prod-down:
 
 prod-deploy: init-network
 	docker compose -f docker-compose.prod.yml up -d --build
+	docker compose -f docker-compose.prod.yml exec -T app php artisan storage:link --relative --force
+	docker compose -f docker-compose.prod.yml exec -T app php artisan optimize:clear
 	docker compose -f docker-compose.prod.yml exec -T app php artisan optimize
-	docker compose -f docker-compose.prod.yml exec php artisan storage:link
 
 prod-logs:
 	docker compose -f docker-compose.prod.yml logs -f app nginx
